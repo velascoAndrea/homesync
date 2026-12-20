@@ -1,0 +1,26 @@
+import '@fontsource/nunito/latin-400.css'
+import '@fontsource/nunito/latin-600.css'
+import '@fontsource/nunito/latin-700.css'
+import '@fontsource/nunito/latin-800.css'
+import '@fontsource/nunito/latin-900.css'
+import './assets/styles/tokens.css'
+import './assets/styles/base.css'
+
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+
+import App from './App.vue'
+import { buildRouter } from './router'
+import { createAmplifyAuth } from './services/auth'
+import { getBackend, isBackendConfigured } from './services/backend'
+import { provideAuth } from './stores/session'
+
+// Create the backend client on boot: after Google sign-in the backend returns to
+// this page with a one-time code that the client exchanges for the session.
+if (isBackendConfigured()) getBackend()
+provideAuth(createAmplifyAuth())
+
+const app = createApp(App)
+app.use(createPinia())
+app.use(buildRouter())
+app.mount('#app')
