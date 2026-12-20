@@ -1,0 +1,15 @@
+$ aws amplifygen3 local run   (2026-12-20, started 14:13 CST; JSON lines only)
+{"ok": true, "info": "Pulling the local backend image..."}
+{"ok": true, "info": "Verified the local backend image 1.2.1 (sha256:760a68b281f797d8b518916d68cfd2ca5e664f8bb1f0aa50ecfbd3a037a15f72)", "data": {"image": {"reference": "public.ecr.aws/k2e6k2x7/local:current", "digest": "sha256:760a68b281f797d8b518916d68cfd2ca5e664f8bb1f0aa50ecfbd3a037a15f72", "version": "1.2.1", "revocation_checked": false, "source": "public.ecr.aws/k2e6k2x7/local"}}}
+{"ok": true, "info": "Pulling the Mailpit image..."}
+{"ok": true, "info": "Starting the local backend (homesync-3e11be)..."}
+{"ok": true, "info": "Local backend is running", "data": {"endpoint": "http://localhost:3001", "publishable_key": "hpk_v1.local", "db_url": "postgresql://amplify_admin@localhost:5434/amplify", "gui_url": "http://localhost:54323", "container": "amplify_homesync-3e11be", "image": "public.ecr.aws/k2e6k2x7/local@sha256:760a68b281f797d8b518916d68cfd2ca5e664f8bb1f0aa50ecfbd3a037a15f72", "mailpit_ui": "http://localhost:8025", "mail": {"status": "running", "ui": "http://localhost:8025"}}}
+{"ok": true, "info": "run gives the dev server no host, so it listens where its own config or default puts it."}
+{"ok": true, "info": "Starting frontend dev server on port 5173: npm run dev -- --port 5173 --strictPort", "data": {"command": "npm run dev -- --port 5173 --strictPort", "port": 5173, "host": null, "backend_endpoint": "http://localhost:3001", "backend_env": ["AMPLIFY_BACKEND_URL", "AMPLIFY_BACKEND_PUBLISHABLE_KEY"], "trusted_origins": ["http://localhost:5173", "http://127.0.0.1:5173", "https://localhost:5173", "https://127.0.0.1:5173"]}}
+
+$ curl -si -X OPTIONS -H 'Origin: http://localhost:5173' -H 'Access-Control-Request-Method: GET' http://localhost:3001/auth/get-session
+HTTP/1.1 200 OK
+access-control-allow-origin: http://localhost:5173
+
+$ curl -s -H 'apikey: hpk_v1.local' http://localhost:3001/auth/methods
+{"emailAndPassword":{"enabled":false,"signUp":false,"minPasswordLength":8,"maxPasswordLength":128,"requireEmailVerification":false,"verificationEmailOnSignUp":false,"passwordReset":false},"social":[],"oauth":[],"magicLink":false,"emailOtp":true,"passkey":false,"twoFactor":{"totp":false,"emailOtp":false},"hostedUi":false,"passkeyRelyingParty":null,"locales":["ar","bn","de","en","es","fa","fr","hi","id","it","ja","ko","nl","pl","pt","ru","sv","th","tr","uk","vi","zh"]}

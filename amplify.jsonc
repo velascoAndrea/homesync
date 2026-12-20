@@ -1,0 +1,33 @@
+// HomeSync on AWS Amplify Gen 3.
+// Note: `aws amplifygen3 local init` rewrites this file and drops comments and
+// `spa_fallback`; put them back after running it.
+{
+  "name": "homesync",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  // Vue Router deep links (/mascotas/luna) load index.html on a direct visit or reload.
+  "spa_fallback": "/index.html",
+  "backend": {
+    "auth": {
+      "appName": "HomeSync",
+      // Passwordless: no passwords, only a 6-digit code sent by email.
+      "emailAndPassword": {
+        "enabled": false
+      },
+      "plugins": {
+        "emailOtp": {
+          "enabled": true,
+          "otpLength": 6,
+          "expiresIn": 300
+        }
+      }
+    }
+  }
+}
