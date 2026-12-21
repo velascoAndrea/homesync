@@ -27,6 +27,8 @@ const codeHeading = ref<HTMLElement | null>(null)
 let cooldownTimer: ReturnType<typeof setInterval> | undefined
 
 const nextPath = computed(() => safeNextPath(route.query.next))
+/** Local dev only (empty in builds): where `local run` delivers the sign-in emails. */
+const localMailUrl = import.meta.env.LOCAL_MAIL_URL
 
 function startCooldown() {
   cooldown.value = RESEND_COOLDOWN_S
@@ -143,13 +145,16 @@ async function google() {
           <p class="welcome__lead">
             Te mandamos un código de 6 números a <strong>{{ email }}</strong>. Vence en 5 minutos.
           </p>
+          <p v-if="localMailUrl" class="welcome__dev-note">
+            Estás probando en tu computadora: el correo no sale a internet. Ábrelo en
+            <a :href="localMailUrl" target="_blank" rel="noopener">Mailpit, el buzón local</a>.
+          </p>
           <form class="welcome__form" novalidate @submit.prevent="verify">
             <FormField
               v-model="code"
               label="Código"
               autocomplete="one-time-code"
               inputmode="numeric"
-              placeholder="123456"
               :maxlength="12"
               required
               :error="error"
@@ -274,6 +279,18 @@ async function google() {
   font-size: var(--text-xs);
   color: var(--color-ink-muted);
   text-align: center;
+}
+
+.welcome__dev-note {
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--status-warn-bg);
+  color: var(--status-warn-ink);
+  font-size: var(--text-sm);
+}
+
+.welcome__dev-note a {
+  color: inherit;
 }
 
 .welcome__secondary {
