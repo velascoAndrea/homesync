@@ -17,9 +17,25 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/views/WelcomeView.vue'),
     meta: defineMeta({ title: 'Bienvenida', public: true, layout: 'bare' }),
   },
-  { path: '/crear-casa', name: 'create-house', component: Pending, meta: defineMeta({ title: 'Crear la casa', layout: 'bare' }) },
-  { path: '/invitar', name: 'invite', component: Pending, meta: defineMeta({ title: 'Invitar', layout: 'bare' }) },
-  { path: '/unirse/:code', name: 'join', component: Pending, meta: defineMeta({ title: 'Unirse a la casa', layout: 'bare' }) },
+  {
+    path: '/crear-casa',
+    name: 'create-house',
+    component: () => import('@/views/CreateHouseView.vue'),
+    meta: defineMeta({ title: 'Crear la casa', layout: 'bare', household: 'none' }),
+  },
+  {
+    path: '/invitar',
+    name: 'invite',
+    component: () => import('@/views/InviteView.vue'),
+    meta: defineMeta({ title: 'Invitar', layout: 'bare' }),
+  },
+  {
+    // The code is optional: /unirse alone asks for it.
+    path: '/unirse/:code?',
+    name: 'join',
+    component: () => import('@/views/JoinView.vue'),
+    meta: defineMeta({ title: 'Unirse a una casa', layout: 'bare', household: 'any' }),
+  },
   {
     path: '/casa',
     name: 'house',

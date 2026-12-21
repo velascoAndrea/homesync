@@ -27,6 +27,8 @@ const codeHeading = ref<HTMLElement | null>(null)
 let cooldownTimer: ReturnType<typeof setInterval> | undefined
 
 const nextPath = computed(() => safeNextPath(route.query.next))
+/** Opened from an invite link: say why they need to sign in first. */
+const fromInvite = computed(() => nextPath.value.startsWith('/unirse'))
 /** Local dev only (empty in builds): where `local run` delivers the sign-in emails. */
 const localMailUrl = import.meta.env.LOCAL_MAIL_URL
 
@@ -115,7 +117,10 @@ async function google() {
       <main class="welcome__panel">
         <template v-if="step === 'email'">
           <h1>¡Hola! Entremos a tu casa</h1>
-          <p class="welcome__lead">Súper, tareas y medicinas de tus mascotas, sin perder nada en el chat.</p>
+          <p v-if="fromInvite" class="welcome__lead">
+            Te invitaron a una casa. Entra con tu correo para unirte.
+          </p>
+          <p v-else class="welcome__lead">Súper, tareas y medicinas de tus mascotas, sin perder nada en el chat.</p>
 
           <template v-if="methods.google">
             <AppButton variant="secondary" size="lg" block :disabled="busy" @click="google">

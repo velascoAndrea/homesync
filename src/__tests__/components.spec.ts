@@ -9,7 +9,6 @@ import FormField from '@/components/ui/FormField.vue'
 import IconButton from '@/components/ui/IconButton.vue'
 import TopBar from '@/layout/TopBar.vue'
 import { useHouseholdStore } from '@/stores/household'
-import { nextMemberColor } from '@/app/memberColors'
 import { visibleSections } from '@/app/sections'
 
 function testRouter() {
@@ -88,10 +87,10 @@ describe('TopBar', () => {
     const pinia = createPinia()
     const wrapper = mount(TopBar, { global: { plugins: [router, pinia] } })
     const household = useHouseholdStore()
-    household.household = { id: 'h1', name: 'Casa López' }
+    household.household = { id: 'h1', name: 'Casa López', createdBy: 'u1', timeZone: 'America/Guatemala' }
     household.members = [
-      { id: 'm1', userId: 'u1', displayName: 'Sofía', color: 'lilac', role: 'creator' },
-      { id: 'm2', userId: 'u2', displayName: 'Ana', color: 'peach', role: 'member' },
+      { id: 'm1', userId: 'u1', displayName: 'Sofía', color: 'lilac', role: 'creator', joinedAt: '2026-12-01T00:00:00Z' },
+      { id: 'm2', userId: 'u2', displayName: 'Ana', color: 'peach', role: 'member', joinedAt: '2026-12-02T00:00:00Z' },
     ]
     await wrapper.vm.$nextTick()
 
@@ -111,11 +110,5 @@ describe('app helpers', () => {
   it('visibleSections hides Negocio unless the person takes part', () => {
     expect(visibleSections({ showBusiness: false }).map((s) => s.id)).not.toContain('negocio')
     expect(visibleSections({ showBusiness: true }).map((s) => s.id)).toContain('negocio')
-  })
-
-  it('nextMemberColor picks the least used color', () => {
-    expect(nextMemberColor([])).toBe('peach')
-    expect(nextMemberColor(['peach'])).toBe('sky')
-    expect(nextMemberColor(['peach', 'sky', 'orchid', 'mint', 'sun', 'lilac'])).toBe('peach')
   })
 })

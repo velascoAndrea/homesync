@@ -1,26 +1,22 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
-import { House } from 'lucide-vue-next'
+import { UserPlus } from 'lucide-vue-next'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppCard from '@/components/ui/AppCard.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import { formatLongDate, greeting } from '@/domain/format'
 import { useHouseholdStore } from '@/stores/household'
-import { useSessionStore } from '@/stores/session'
 
-const { household, members } = storeToRefs(useHouseholdStore())
-const { user } = storeToRefs(useSessionStore())
+const { household, me, isAlone } = storeToRefs(useHouseholdStore())
 
 const now = new Date()
-const today = formatLongDate(now)
-
-/** The name this person uses in the house (Phase 2); never the email. */
-const displayName = computed(() => {
-  const me = members.value.find((m) => m.userId === user.value?.id)
-  return me?.displayName ?? ''
+const timeZone = computed(() => household.value?.timeZone)
+const today = computed(() => formatLongDate(now, timeZone.value))
+const title = computed(() => {
+  const hello = greeting(now, timeZone.value)
+  return me.value ? `${hello}, ${me.value.displayName}!` : `${hello}!`
 })
-const title = computed(() => (displayName.value ? `${greeting(now)}, ${displayName.value}!` : `${greeting(now)}!`))
 </script>
 
 <template>
@@ -29,15 +25,10 @@ const title = computed(() => (displayName.value ? `${greeting(now)}, ${displayNa
     <h1 id="today-title" class="hero__title">{{ title }}</h1>
   </section>
 
-  <AppCard v-if="!household" as="section" padding="none">
-    <EmptyState
-      :icon="House"
-      tone="hoy"
-      title="Empieza con tu casa"
-      text="Crea la casa para invitar a tu familia, o entra con la invitación que te mandaron."
-    >
+  <AppCard v-if="isAlone" as="section" padding="none">
+    <EmptyState :icon="UserPlus" tone="primary" title="HomeSync funciona mejor en equipo">
       <template #action>
-        <AppButton to="/crear-casa" size="lg">Crear o unirme a una casa</AppButton>
+        <AppButton to="/invitar">Invitar a alguien</AppButton>
       </template>
     </EmptyState>
   </AppCard>

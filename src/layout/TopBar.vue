@@ -168,6 +168,7 @@ const houseName = computed(() => household.value?.name ?? '')
   min-height: var(--touch-min);
   margin-left: 4px;
   border-radius: var(--radius-sm);
+  text-decoration: none;
 }
 
 .agenda-link {
@@ -279,8 +280,14 @@ const houseName = computed(() => household.value?.name ?? '')
   }
 }
 
-/* Very narrow phones: keep "Mi agenda" as its accessible name, show only the icon. */
-@media (max-width: 380px) {
+/* Phones: the house name needs the room; "Mi agenda" keeps its accessible name, shows only the icon. */
+@media (max-width: 480px) {
+  .agenda-link {
+    width: var(--touch-min);
+    padding: 0;
+    justify-content: center;
+  }
+
   .agenda-link__label {
     position: absolute;
     width: 1px;

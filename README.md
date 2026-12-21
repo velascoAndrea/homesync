@@ -9,7 +9,7 @@ Built for the AWS **Amplify Your Ideas** hackathon (Daily life enhancement) with
 ## Stack
 
 - **Frontend:** Vue 3, Vite, TypeScript, Vue Router, Pinia, Lucide icons, Nunito.
-- **Backend:** AWS Amplify Gen 3: managed PostgreSQL with row-level security, BetterAuth sign-in (email code, Google) and the data API.
+- **Backend:** AWS Amplify Gen 3: managed PostgreSQL with row-level security, passwordless sign-in with an emailed code, and the data API. Rules that must hold (one household per person, who can remove whom) run as SQL functions in the database.
 - **Tests:** Vitest.
 
 ## Run it locally
@@ -19,14 +19,16 @@ Requirements: Node.js 24 (`nvm use`), Docker, and AWS CLI v2 with `aws amplifyge
 ```bash
 npm install
 aws amplifygen3 local run   # starts the local backend (Docker) and the Vite dev server
+npm run seed                # demo household "Casa López": Sofía, Ana, Luis and Mamá
 ```
 
-The local backend needs no AWS account. Sign-in emails go to the local Mailpit inbox that `local run` prints.
+The local backend needs no AWS account. Sign-in emails go to the local Mailpit inbox that `local run` prints (http://localhost:8025): sign in as `sofia@casalopez.test` and read the code there. The demo invite code is `K7P-42Q`.
 
 ## Checks
 
 ```bash
-npm test            # unit and component tests
+npm test                  # unit and component tests
+npm run test:integration  # real users against the local backend (needs `aws amplifygen3 local run`)
 npm run type-check
 npm run lint
 npm run build
@@ -35,6 +37,7 @@ npm run build
 ## Docs
 
 - [Agent Toolkit evidence](docs/agent-toolkit-evidence.md)
+- [Data model and security](docs/datos.md) (Spanish)
 - [Costs and AWS Budgets alarm](docs/costos.md) (Spanish)
 
 ## License

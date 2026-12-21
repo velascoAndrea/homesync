@@ -69,6 +69,12 @@ aws agent-toolkit list-installed-skills
 | 2026-12-20 | Configurar la entrada sin contraseña | Reglas de `backend.auth`: el bloque reemplaza los valores por defecto, `appName` y el plugin `emailOtp`. Los correos salen en español con `locale: 'es'` | `amplify.jsonc` |
 | 2026-12-20 | Enlaces directos de la SPA | `spa_fallback` en lugar de una ruta `/*`, que también respondería los scripts | `amplify.jsonc` |
 | 2026-12-20 | Verificar antes de decir "funciona" | Preflight CORS desde el origen del servidor de Vite y lectura del registro de `local run` | `evidence/2026-12-20-local-run.txt` |
+| 2026-12-20 | Fase 2: tablas compartidas con privacidad por casa | Patrón "Members who see each other": función `SECURITY DEFINER` en un esquema `private` que la API no sirve, para evitar la recursión `42P17`. Permisos, RLS y políticas en la misma migración, con `(select auth.uid())` | `migrations/20261221030931_households_members_invites.sql` |
+| 2026-12-20 | Crear y aplicar la migración | `local migration create --description` → SQL → `local migration apply` | salida en la terminal (`applied: 1`) |
+| 2026-12-20 | Revisar la seguridad del esquema | `local db lint --schema public,private` sin hallazgos; `relrowsecurity = t` en las 3 tablas | [datos.md](datos.md) |
+| 2026-12-20 | Tipos de TypeScript desde la base | `local gen-types --output-file src/services/db.types.ts` | `src/services/db.types.ts` |
+| 2026-12-20 | Probar el acceso como personas reales | "Testing policies": la API de datos como dos usuarios y sin sesión, nunca con SQL de administrador; usuarios de prueba borrados al final | `tests/integration/households.spec.ts` (20 pruebas) |
+| 2026-12-20 | Datos de demo | `createServerAdmin` para crear usuarios sin contraseña y un cliente `service_role` solo en local | `scripts/seed.ts` (`npm run seed`) |
 | | Primer despliegue a `preview` | | |
 
 ## Capturas

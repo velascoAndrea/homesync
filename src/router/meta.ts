@@ -17,6 +17,11 @@ export interface AppRouteMeta {
   public?: boolean
   /** 'shell' = top bar + tabs (default); 'bare' = full-screen page. */
   layout?: 'shell' | 'bare'
+  /**
+   * Signed-in routes: 'required' (default) sends people without a household to
+   * /crear-casa; 'none' sends people who have one to /hoy; 'any' allows both.
+   */
+  household?: 'required' | 'none' | 'any'
 }
 
 export function defineMeta(meta: AppRouteMeta): AppRouteMeta {

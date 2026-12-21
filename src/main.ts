@@ -12,13 +12,16 @@ import { createPinia } from 'pinia'
 import App from './App.vue'
 import { buildRouter } from './router'
 import { createAmplifyAuth } from './services/auth'
+import { createAmplifyHouseholds } from './services/households'
 import { getBackend, isBackendConfigured } from './services/backend'
+import { provideHouseholds } from './stores/household'
 import { provideAuth } from './stores/session'
 
 // Create the backend client on boot: after Google sign-in the backend returns to
 // this page with a one-time code that the client exchanges for the session.
 if (isBackendConfigured()) getBackend()
 provideAuth(createAmplifyAuth())
+provideHouseholds(createAmplifyHouseholds())
 
 const app = createApp(App)
 app.use(createPinia())

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { memberColor } from '@/app/memberColors'
-import { initial } from '@/domain/format'
+import MemberAvatar from '@/components/ui/MemberAvatar.vue'
 import type { MemberSummary } from '@/stores/household'
 
 const props = withDefaults(defineProps<{ members: MemberSummary[]; max?: number }>(), { max: 4 })
@@ -12,14 +11,15 @@ const extra = computed(() => Math.max(0, props.members.length - props.max))
 
 <template>
   <span class="avatars" aria-hidden="true">
-    <span
+    <MemberAvatar
       v-for="m in shown"
       :key="m.id"
-      class="avatar"
-      :style="{ background: memberColor(m.color).bg, color: memberColor(m.color).ink }"
-      >{{ initial(m.displayName) }}</span
-    >
-    <span v-if="extra" class="avatar avatar--extra">+{{ extra }}</span>
+      :name="m.displayName"
+      :color="m.color"
+      :size="32"
+      ring="var(--color-surface)"
+    />
+    <span v-if="extra" class="avatars__extra">+{{ extra }}</span>
   </span>
 </template>
 
@@ -29,7 +29,11 @@ const extra = computed(() => Math.max(0, props.members.length - props.max))
   align-items: center;
 }
 
-.avatar {
+.avatars > * + * {
+  margin-left: -9px;
+}
+
+.avatars__extra {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -37,16 +41,9 @@ const extra = computed(() => Math.max(0, props.members.length - props.max))
   height: 32px;
   border: 2px solid var(--color-surface);
   border-radius: 50%;
-  font-size: var(--text-xs);
-  font-weight: 800;
-}
-
-.avatar + .avatar {
-  margin-left: -9px;
-}
-
-.avatar--extra {
   background: var(--color-surface-muted);
   color: var(--color-ink-soft);
+  font-size: var(--text-xs);
+  font-weight: 800;
 }
 </style>

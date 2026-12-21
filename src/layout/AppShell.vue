@@ -1,5 +1,36 @@
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, watch } from 'vue'
+import { useRouter } from 'vue-router'
+import { useHouseholdStore } from '@/stores/household'
+import { useToastStore } from '@/stores/toast'
 import TopBar from './TopBar.vue'
+
+const router = useRouter()
+const households = useHouseholdStore()
+const toasts = useToastStore()
+
+// Left, deleted or removed by someone else: say so and go start or join a house.
+const EXIT_MESSAGES = {
+  left: (name: string) => `Saliste de ${name}.`,
+  deleted: (name: string) => `Borramos ${name} y toda su información.`,
+  removed: (name: string) => `Ya no eres parte de ${name}.`,
+}
+watch(
+  () => households.lastExit,
+  async (exit) => {
+    if (!exit) return
+    households.clearExit()
+    toasts.show({ message: EXIT_MESSAGES[exit.reason](exit.householdName) })
+    await router.replace({ name: 'create-house' })
+  },
+)
+
+// Back to the app (another tab, the phone unlocked): refresh who is in the house.
+function onVisibilityChange() {
+  if (document.visibilityState === 'visible') households.load(true)
+}
+onMounted(() => document.addEventListener('visibilitychange', onVisibilityChange))
+onBeforeUnmount(() => document.removeEventListener('visibilitychange', onVisibilityChange))
 </script>
 
 <template>
