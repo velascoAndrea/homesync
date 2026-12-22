@@ -12,8 +12,10 @@ import { createPinia } from 'pinia'
 import App from './App.vue'
 import { buildRouter } from './router'
 import { createAmplifyAuth } from './services/auth'
+import { createAmplifyCare } from './services/care'
 import { createAmplifyHouseholds } from './services/households'
 import { getBackend, isBackendConfigured } from './services/backend'
+import { provideCare } from './stores/care'
 import { provideHouseholds } from './stores/household'
 import { provideAuth } from './stores/session'
 
@@ -22,6 +24,7 @@ import { provideAuth } from './stores/session'
 if (isBackendConfigured()) getBackend()
 provideAuth(createAmplifyAuth())
 provideHouseholds(createAmplifyHouseholds())
+provideCare(createAmplifyCare())
 
 const app = createApp(App)
 app.use(createPinia())

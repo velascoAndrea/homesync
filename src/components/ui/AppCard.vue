@@ -1,7 +1,7 @@
 <script setup lang="ts">
 withDefaults(
   defineProps<{
-    as?: 'section' | 'article' | 'div' | 'li' | 'form'
+    as?: 'section' | 'article' | 'aside' | 'div' | 'li' | 'form'
     padding?: 'none' | 'sm' | 'md' | 'lg'
   }>(),
   { as: 'section', padding: 'md' },

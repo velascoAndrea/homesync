@@ -107,3 +107,69 @@ export function initial(displayName: string): string {
   const trimmed = displayName.trim()
   return trimmed ? trimmed.charAt(0).toLocaleUpperCase('es') : '?'
 }
+
+// Local calendar dates ("YYYY-MM-DD") ---------------------------------------------
+
+const SHORT_MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+
+/** The household's calendar date for an instant, as YYYY-MM-DD. */
+export function localISODate(date: Date, timeZone = DEFAULT_TIME_ZONE): string {
+  const { year, month, day } = zonedParts(date, timeZone)
+  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+}
+
+function splitISODate(iso: string): { year: number; month: number; day: number } {
+  const [year, month, day] = iso.split('-').map(Number)
+  return { year: year ?? 1970, month: month ?? 1, day: day ?? 1 }
+}
+
+/** Adds days to a YYYY-MM-DD date (calendar arithmetic, no time zones involved). */
+export function addDays(iso: string, days: number): string {
+  const { year, month, day } = splitISODate(iso)
+  const d = new Date(Date.UTC(year, month - 1, day + days))
+  return d.toISOString().slice(0, 10)
+}
+
+/** Whole days from `from` to `to` (both YYYY-MM-DD). */
+export function daysBetween(from: string, to: string): number {
+  const a = splitISODate(from)
+  const b = splitISODate(to)
+  return Math.round((Date.UTC(b.year, b.month - 1, b.day) - Date.UTC(a.year, a.month - 1, a.day)) / 86_400_000)
+}
+
+/** 0 = Sunday, for a YYYY-MM-DD date. */
+export function weekdayOf(iso: string): number {
+  const { year, month, day } = splitISODate(iso)
+  return new Date(Date.UTC(year, month - 1, day)).getUTCDay()
+}
+
+/** "24 dic" */
+export function formatShortDate(iso: string): string {
+  const { month, day } = splitISODate(iso)
+  return `${day} ${SHORT_MONTHS[month - 1] ?? ''}`
+}
+
+/** "24 de diciembre" */
+export function formatDayMonth(iso: string): string {
+  const { month, day } = splitISODate(iso)
+  return `${day} de ${MONTHS[month - 1] ?? ''}`
+}
+
+/** "marzo de 2023" */
+export function formatMonthYear(iso: string): string {
+  const { year, month } = splitISODate(iso)
+  return `${MONTHS[month - 1] ?? ''} de ${year}`
+}
+
+/** "Sábado 12" for history headings. */
+export function formatWeekdayDay(iso: string): string {
+  const { day } = splitISODate(iso)
+  return `${capitalize(WEEKDAYS[weekdayOf(iso)] ?? '')} ${day}`
+}
+
+/** A schedule time "08:00" or "20:05:00" → "8:00 a.m." / "8:05 p.m." */
+export function formatClock(time: string): string {
+  const [h = 0, m = 0] = time.split(':').map(Number)
+  const hour12 = h % 12 === 0 ? 12 : h % 12
+  return `${hour12}:${String(m).padStart(2, '0')} ${h < 12 ? 'a.m.' : 'p.m.'}`
+}

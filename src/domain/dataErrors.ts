@@ -20,6 +20,10 @@ const HS_MESSAGES: Record<string, string> = {
   HS_MEMBER_NOT_FOUND: 'Esa persona ya no está en la casa.',
   HS_CANNOT_REMOVE_SELF: 'Para irte de la casa, usa «Salir de esta casa».',
   HS_NOT_CREATOR: 'Solo quien creó la casa puede quitar a alguien.',
+  HS_EVENT_NOT_FOUND: 'Ese recordatorio ya no existe. Puede que hayan terminado el tratamiento.',
+  HS_UNDO_EXPIRED: 'Ya pasó el momento de deshacerlo.',
+  HS_SCHEDULE_NOT_FOUND: 'Ese tratamiento ya terminó o ya no existe.',
+  HS_PET_NOT_FOUND: 'Esa mascota ya no está en la casa.',
 }
 
 export const GENERIC_ERROR = 'Algo salió mal. Inténtalo de nuevo en un momento.'

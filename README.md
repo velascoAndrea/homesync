@@ -19,7 +19,7 @@ Requirements: Node.js 24 (`nvm use`), Docker, and AWS CLI v2 with `aws amplifyge
 ```bash
 npm install
 aws amplifygen3 local run   # starts the local backend (Docker) and the Vite dev server
-npm run seed                # demo household "Casa López": Sofía, Ana, Luis and Mamá
+npm run seed                # demo "Casa López": Sofía, Ana, Luis, Mamá, Luna and Michi
 ```
 
 The local backend needs no AWS account. Sign-in emails go to the local Mailpit inbox that `local run` prints (http://localhost:8025): sign in as `sofia@casalopez.test` and read the code there. The demo invite code is `K7P-42Q`.

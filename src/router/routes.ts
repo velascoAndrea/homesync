@@ -52,19 +52,47 @@ export const routes: RouteRecordRaw[] = [
   },
 
   // Pets
-  { path: '/mascotas', name: 'pets', component: Pending, meta: defineMeta({ title: 'Mascotas', section: 'mascotas' }) },
-  { path: '/mascotas/:id', name: 'pet', component: Pending, meta: defineMeta({ title: 'Mascota', section: 'mascotas' }) },
+  {
+    path: '/mascotas',
+    name: 'pets',
+    component: () => import('@/views/PetsView.vue'),
+    meta: defineMeta({ title: 'Mascotas', section: 'mascotas' }),
+  },
+  {
+    path: '/mascotas/nueva',
+    name: 'pet-new',
+    component: () => import('@/views/PetFormView.vue'),
+    meta: defineMeta({ title: 'Agregar mascota', section: 'mascotas' }),
+  },
+  {
+    path: '/mascotas/:id',
+    name: 'pet',
+    component: () => import('@/views/PetView.vue'),
+    meta: defineMeta({ title: 'Mascota', section: 'mascotas' }),
+  },
   {
     path: '/mascotas/:id/perfil',
     name: 'pet-profile',
-    component: Pending,
+    component: () => import('@/views/PetProfileView.vue'),
     meta: defineMeta({ title: 'Perfil de la mascota', section: 'mascotas' }),
+  },
+  {
+    path: '/mascotas/:id/editar',
+    name: 'pet-edit',
+    component: () => import('@/views/PetFormView.vue'),
+    meta: defineMeta({ title: 'Editar mascota', section: 'mascotas' }),
   },
   {
     path: '/mascotas/:id/tratamiento/nuevo',
     name: 'pet-new-treatment',
-    component: Pending,
+    component: () => import('@/views/TreatmentFormView.vue'),
     meta: defineMeta({ title: 'Nuevo tratamiento', section: 'mascotas' }),
+  },
+  {
+    path: '/mascotas/:id/tratamiento/:scheduleId',
+    name: 'pet-edit-treatment',
+    component: () => import('@/views/TreatmentFormView.vue'),
+    meta: defineMeta({ title: 'Editar tratamiento', section: 'mascotas' }),
   },
   {
     path: '/mascotas/:id/resumen-veterinario',

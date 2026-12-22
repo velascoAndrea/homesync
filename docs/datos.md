@@ -37,7 +37,25 @@ La app traduce cada `HS_*` a un mensaje en español en `src/domain/dataErrors.ts
 - **Una persona, una casa (v1):** lo garantiza un índice único sobre los integrantes activos, también cuando dos pedidos llegan al mismo tiempo.
 - **Códigos sin caracteres que se confunden:** el alfabeto no incluye 0, O, 1, I ni L. Los códigos se generan en la base sin sesgo estadístico.
 
+## Fase 3: mascotas y cuidados
+
+| Tabla | Qué guarda |
+|---|---|
+| `pets` | Nombre, tipo, raza, sexo, fecha de nacimiento exacta o aproximada, esterilización, cuidados especiales, veterinario, notas, color |
+| `pet_weights` | Historial de peso: valor, unidad (kg o lb), quién lo anotó y cuándo |
+| `care_schedules` | Medicinas y otros cuidados: nombre, instrucciones **tal como las escribió la casa**, horas (cada una con quién se encarga), días, fechas, a quién avisar |
+| `care_events` | Lo que toca cada día: hora, estado (`pending` o `done`), quién lo hizo, cuándo y una nota opcional |
+
+- **Las instrucciones son texto libre.** Ninguna parte de la app ni de la base las interpreta, ni calcula dosis con el peso o la edad.
+- **Los eventos se generan al abrir la app** con `ensure_care_events()`: crea lo que falte desde el último día generado (máximo 30 días atrás) hasta hoy, en la zona horaria de la casa. No hace falta una tarea programada que despierte el backend cada 5 minutos.
+- **Confirmar una dosis** (`confirm_care_event`) es un `UPDATE … WHERE status = 'pending'`. Si dos personas confirman a la vez, la base deja pasar solo a una. La otra recibe `already_done`, con quién la dio y a qué hora: "Luis ya se la dio a las 8:05. No hace falta darla otra vez."
+- **Deshacer** (`undo_care_event`) solo lo puede hacer quien confirmó, y solo durante un minuto. La app ofrece 10 segundos.
+- **Terminar un tratamiento** (`end_care_schedule`) borra los recordatorios pendientes que vienen y conserva el historial.
+- **Nadie puede cambiar un evento directamente.** La API de datos solo permite leerlos.
+- **"Sin confirmar"** se calcula al leer: una dosis pendiente 3 horas después de su hora. Significa que nadie la registró, no necesariamente que no se dio.
+- Los pesos y los tratamientos toman la casa de la mascota (un trigger), así que no pueden apuntar a otra casa.
+
 ## Cómo se prueba
 
-- `npm run test:integration` corre contra el backend local (`aws amplifygen3 local run`) como usuarios reales: cada prueba entra con un código de Mailpit. Comprueba la privacidad entre casas, unirse, los códigos vencidos, una casa por persona, quitar, salir, editar y la concurrencia. Los usuarios de prueba (`@pruebas.homesync.test`) se borran al terminar.
+- `npm run test:integration` corre contra el backend local (`aws amplifygen3 local run`) como usuarios reales: cada prueba entra con un código de Mailpit. Comprueba la privacidad entre casas, unirse, los códigos vencidos, una casa por persona, quitar, salir, editar y la concurrencia. También el criterio de aceptación de las dosis dobles: dos personas confirman la misma dosis al mismo tiempo, solo una queda registrada y la otra ve quién la dio. Los usuarios de prueba (`@pruebas.homesync.test`) se borran al terminar.
 - `aws amplifygen3 local db lint --schema public,private` no reporta problemas, y RLS está activo en todas las tablas.

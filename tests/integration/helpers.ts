@@ -65,7 +65,8 @@ async function waitForCode(email: string, notBefore: number): Promise<string> {
 
 /** Signs a brand-new user in with an emailed code (the account is created on first sign-in). */
 export async function signInNewUser(label: string): Promise<TestUser> {
-  const email = `${label}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}@${TEST_EMAIL_DOMAIN}`
+  const slug = label.normalize('NFD').replace(/[^a-zA-Z0-9]/g, '').toLowerCase() || 'user'
+  const email = `${slug}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}@${TEST_EMAIL_DOMAIN}`
   const client = createClient<Database>(BACKEND_URL, PUBLISHABLE_KEY)
   const sentAt = Date.now()
   const sent = await client.auth.emailOtp.sendVerificationOtp({ email })

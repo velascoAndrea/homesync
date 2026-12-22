@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { MEMBER_COLORS } from '@/app/memberColors'
+import { PET_TINTS } from '@/app/petColors'
 
 /** WCAG 2.x relative luminance and contrast ratio. */
 function luminance(hex: string): number {
@@ -63,6 +64,11 @@ describe('design tokens', () => {
 
   it.each(Object.entries(MEMBER_COLORS))('member color %s is readable', (_key, { bg, ink }) => {
     expect(contrast(ink, bg)).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it.each(Object.entries(PET_TINTS))('pet color %s is readable', (_key, { bg, ink, strong }) => {
+    expect(contrast(ink, bg)).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(strong, bg)).toBeGreaterThanOrEqual(4.5)
   })
 
   it('white text on the danger button is readable', () => {

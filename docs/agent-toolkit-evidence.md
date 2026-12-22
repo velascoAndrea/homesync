@@ -75,6 +75,9 @@ aws agent-toolkit list-installed-skills
 | 2026-12-20 | Tipos de TypeScript desde la base | `local gen-types --output-file src/services/db.types.ts` | `src/services/db.types.ts` |
 | 2026-12-20 | Probar el acceso como personas reales | "Testing policies": la API de datos como dos usuarios y sin sesión, nunca con SQL de administrador; usuarios de prueba borrados al final | `tests/integration/households.spec.ts` (20 pruebas) |
 | 2026-12-20 | Datos de demo | `createServerAdmin` para crear usuarios sin contraseña y un cliente `service_role` solo en local | `scripts/seed.ts` (`npm run seed`) |
+| 2026-12-21 | Fase 3: mascotas, tratamientos y dosis | Mismo patrón de RLS por casa. Funciones `SECURITY DEFINER` con `search_path = ''` y `auth.uid()` revisado en el cuerpo; `grant execute` solo a `authenticated` | `migrations/20261222031211_pets_care_schedules_events.sql` |
+| 2026-12-21 | Corregir sin editar una migración aplicada | Regla de la skill: nunca editar una migración aplicada (`checksum_mismatch`). El permiso que faltaba para `service_role` va en una migración nueva con `local migration apply --sql --migration-name` | `migrations/20261222031504_service_role_reads_care_slot_check.sql` |
+| 2026-12-21 | "Tiempo real" sin suscripciones | Gen 3 no tiene suscripciones; la documentación indica consultar periódicamente. Cada pantalla visible vuelve a consultar cada 3 s | `src/composables/useLiveRefresh.ts` |
 | | Primer despliegue a `preview` | | |
 
 ## Capturas
